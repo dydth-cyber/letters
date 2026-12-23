@@ -1,0 +1,1 @@
+{"name": "제비 우체국", "short_name": "제비 우체국", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#cbe5ea", "theme_color": "#26355d", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

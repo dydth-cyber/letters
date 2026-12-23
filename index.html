@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>제비 우체국</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="제비 우체국"><meta name="theme-color" content="#26355d">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
 <script>
 /* ▼▼▼ Apps Script 웹 앱 주소가 들어가는 곳 (연결 화면이 자동으로 채워 줍니다) ▼▼▼ */
 const API_URL = "https://script.google.com/macros/s/AKfycbzIFc1OfoKfoBd9_ki7vHHXmDRGagOOFg97jdyztuw97QoyKimdqt_arUmebvg6--4M/exec";
@@ -18,7 +20,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzIFc1OfoKfoBd9_ki7vHHX
 :root{--sky:#cbe5ea;--mist:#e6f1f1;--pine:#1f4d45;--red:#c4302b;--red2:#9f2422;--navy:#26355d;--paper:#fffefa;--gold:#f0bd48;--line:#bfd2d1;--soft:#4a625e;
 --title:"Gowun Batang","Batang",serif;--body:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;background:var(--mist);color:var(--pine);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+body{position:relative;margin:0;min-height:100vh;min-height:100dvh;background:var(--mist);color:var(--pine);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3{font-family:var(--title);margin:0;line-height:1.3}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -57,11 +59,12 @@ button{cursor:pointer;touch-action:manipulation}
 #login .bird{position:absolute;right:26%;top:8vh;width:min(23vw,270px);animation:fly 7s ease-in-out infinite alternate}
 @keyframes fly{to{transform:translate(-34px,20px) rotate(-3deg)}}
 
+#fs{position:absolute;right:10px;top:7px;z-index:8;min-height:46px;padding:0 12px;display:flex;align-items:center;gap:7px;border:2px solid var(--navy);border-radius:8px;background:var(--paper);color:var(--navy);font:700 16px var(--title)}
 /* 우리 집 풍경 */
-.bar{position:relative;z-index:5;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px 20px;background:var(--navy);color:#fff}
+.bar{position:relative;z-index:5;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px 146px 8px 20px;min-height:60px;background:var(--navy);color:#fff}
 .bar h2{font-size:22px;flex:1;min-width:0}.bar .link{color:#fff}
 #home{display:flex;flex-direction:column}
-#home .bar{background:none;color:var(--navy);padding-top:18px}#home .bar .link{color:var(--navy)}#home .bar h2{font-size:clamp(24px,3.4vw,38px)}
+#home .bar{background:none;color:var(--navy)}#home .bar .link{color:var(--navy)}#home .bar h2{font-size:clamp(24px,3.4vw,38px)}
 .yard{position:relative;flex:1;min-height:560px;width:100%;max-width:1240px;margin:auto}
 .spot{position:absolute;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center}
 .spot img{display:block;transition:transform .25s}.spot:hover img{transform:translateY(-6px)}
@@ -124,6 +127,10 @@ main.page{max-width:1180px;margin:auto;padding:26px 20px 90px}
 .btn,.env em,.state{white-space:nowrap}.note{font-size:16px;color:var(--soft)}
 .warn{background:#fff;border-left:6px solid var(--red);padding:10px 14px;color:var(--red2);font-weight:700}
 
+.vp{position:relative;overflow:hidden;box-shadow:0 10px 30px #1f4d4533,0 1px 3px #0003;touch-action:pan-y;overscroll-behavior:contain}.vp .paper{margin:0 auto;box-shadow:none}
+.vp:not(.big){box-shadow:none}.vp:not(.big) .paper{box-shadow:0 1px 6px #1f4d4555}
+.zb{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px}.zb .btn{padding:4px 14px;min-width:52px}.zb .btn[aria-pressed=true]{background:var(--gold);color:#3b2a00}.zb output{min-width:58px;text-align:center}
+.live.move{cursor:grab}
 /* 읽기 */
 .letter{max-width:720px;margin:auto}.letter .top{display:flex;justify-content:space-between;align-items:end;gap:6px 16px;flex-wrap:wrap;margin-bottom:14px}.letter .top b{font:700 24px var(--title);color:var(--navy)}
 .letter .paper+.paper{margin-top:18px}.letter .acts{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
@@ -148,7 +155,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .tabs{display:flex;gap:4px;border-bottom:3px solid var(--navy);margin-bottom:24px}.tabs button{min-height:50px;padding:6px 20px;border:0;border-radius:6px 6px 0 0;background:#cfdfe0;font:700 18px var(--title);color:var(--navy)}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .adm{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:start}.adm form{display:grid;gap:12px;position:sticky;top:14px}.adm h3{font-size:22px;color:var(--navy);margin-bottom:6px}
 .ul{list-style:none;margin:0 0 30px;padding:0;border-top:2px solid var(--navy)}.ul li{display:flex;align-items:center;gap:4px 14px;border-bottom:1px solid var(--line);padding:3px 4px}.ul b{flex:1;font:700 18px var(--title)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tw{font:15px var(--body);color:#256b4c;margin-left:6px}.names button[aria-pressed=true]{background:var(--navy);color:#fff}
 table{width:100%;border-collapse:collapse;background:var(--paper)}th{text-align:left;font-weight:400;color:var(--soft);padding:10px;border-bottom:2px solid var(--navy)}td{padding:4px 10px;border-bottom:1px solid var(--line)}
 td .link{font:700 18px var(--title);text-align:left}
 #setup main{max-width:680px}#setup ol{padding-left:1.3em}
@@ -157,17 +164,18 @@ td .link{font:700 18px var(--title);text-align:left}
 #login .in{display:block;padding:18px 14px 30px}#login .lead{margin-bottom:16px;font-size:17px;padding-right:0}#login .bird{display:none}#login .box{position:relative;display:block;height:190px;margin:14px auto 0;right:0;bottom:0}
 .envl{padding:24px 20px 12px;max-width:520px;margin:auto}.stamp{width:78px;height:92px;right:20px;top:22px}.role{padding-right:90px}.pickname{width:calc(100% - 90px);font-size:21px}.pinrow .btn{flex-basis:100%}.pin i{width:52px}
 .desk{display:flex;flex-direction:column;align-items:stretch;gap:14px}.desk>.tools{display:contents}#T{gap:12px}.desk .early{order:-1}
-.adm,.cols{grid-template-columns:minmax(0,1fr);gap:22px}.adm form{position:static}
+.ul li{flex-wrap:wrap}.ul b{flex-basis:100%;padding-top:8px}.adm{grid-template-columns:minmax(0,1fr);gap:22px}.adm form{position:static}
 .s-box{left:1%;bottom:3%}.s-box img{height:min(38vh,300px)}.s-desk{right:0;bottom:3%}.s-desk img{height:auto;width:46vw;max-width:290px}.s-sent{left:22%}.s-sent img{width:min(46vw,230px)}.sign{padding:8px 13px}
-main.page{padding:20px 14px 80px}.bar{padding:8px 14px}.bar h2{font-size:20px}
+main.page{padding:20px 14px 80px}#fs span{display:none}#fs{padding:0 10px}.bar{padding:8px 66px 8px 14px}.bar h2{font-size:20px}
 }
-@media(max-width:560px){.envs{grid-template-columns:1fr 1fr;gap:28px 14px}.papers{grid-template-columns:1fr 1fr;gap:18px 14px}.env b{font-size:18px}
+@media(max-width:560px){#home .bar h2{font-size:20px}.envs{grid-template-columns:1fr 1fr;gap:28px 14px}.papers{grid-template-columns:1fr 1fr;gap:18px 14px}.env b{font-size:18px}
 table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 6px}td{border:0;padding:0 4px}.sent .mini{width:58px}.tabs button{padding:6px 12px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<button id="fs" type="button"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path/></svg><span></span></button>
 <script>
 const SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;   // 연결된 파일을 만들 때 쓰는 원본
 function badFinder_(words, allows) {
@@ -291,7 +299,7 @@ function vSetup() {
 let roster = null, role = 'student', chosen = null;
 function vLogin() {
   chosen = null;
-  show(`<section id="login" class="scene"><img class="bird" src="${IMG.swallow}" alt=""><div class="in"><div><h1>제비 우체국</h1><p class="lead">학생과 보호자가 편지를 주고받는 우리 반 우체국</p></div>
+  show(`<section id="login" class="scene"><img class="bird" src="${IMG.swallow}" alt=""><div class="in"><div><h1>제비 우체국</h1><p class="lead">마음이 담긴 편지를 주고 받는 우리만의 우체국</p></div>
   <form class="envl" autocomplete="off"><div class="stamp" aria-hidden="true"><i></i><b>우리 반</b></div>
   <div class="role" role="radiogroup" aria-label="누구인가요"><label><input type="radio" name="r" value="student" checked><span>학생</span></label><label><input type="radio" name="r" value="parent"><span>보호자</span></label></div>
   <span class="cap" id="cap"></span><button type="button" class="pickname none" id="nm"></button>
@@ -462,8 +470,9 @@ function stroke(g, s, z) {
     g.fill();
   }
 }
-function fit(c) { const r = c.getBoundingClientRect(), d = Math.min(2.5, Math.max(1.5, devicePixelRatio || 1)), w = Math.round(r.width * d); if (c.width !== w) { c.width = w; c.height = Math.round(w * PAGE_H / 1000); } }
-function tooth(g) { g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = g.createPattern(grain(), 'repeat'); g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore(); }
+function fit(c) { const r = c.getBoundingClientRect(), d = Math.min(2.5, Math.max(1.5, devicePixelRatio || 1)), w = Math.min(2400, Math.round(r.width * d)); if (c.width !== w) { c.width = w; c.height = Math.round(w * PAGE_H / 1000); } }
+function tooth(g, b) { g.save(); if (b) { g.beginPath(); g.rect(...b); g.clip(); } g.globalCompositeOperation = 'destination-out'; g.fillStyle = g.createPattern(grain(), 'repeat'); g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore(); }
+function bounds(s, z) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of s.p) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } const m = 14; return [Math.floor((a - m) * z), Math.floor((b - m) * z), Math.ceil((c - a + 2 * m) * z), Math.ceil((d - b + 2 * m) * z)]; }
 function redraw(c, strokes) { const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); strokes.forEach(s => stroke(g, s, c.width / 1000)); if (strokes.length) tooth(g); }
 
 /* ---------- 편지 쓰기 ---------- */
@@ -475,15 +484,15 @@ function vPick(to, back) {
   $('#back').onclick = back ? vWrite : vHome;
   $$('.papers button').forEach(b => b.onclick = () => { draft.paper = b.dataset.k; if (draft.id) draft.dirty = true; vWrite(); });
 }
-let cur = 0, ink = 0, nib = 1, erase = false, penSeen = false;
+let cur = 0, ink = 0, nib = 1, erase = false, penSeen = false, zoom = 1, moving = false;
 function vWrite() {
-  const d = draft; let hist = [], redo = []; cur = Math.min(cur, d.pages.length - 1); erase = false;
+  const d = draft, fam = S.box.contacts.filter(c => c.family); let hist = [], redo = []; cur = Math.min(cur, d.pages.length - 1); erase = moving = false; zoom = 1;
   show(bar(d.id ? '편지 고치기' : '편지 쓰기', '그만 쓰기') + `<main class="page"><div class="desk"><div><div id="P"></div><div class="pager" id="pg"></div></div>
-  <div class="tools"><div class="early"><span class="cap">받는 사람</span><button class="pickname" style="width:100%" id="to" ${d.id ? 'disabled' : ''}></button></div>
+  <div class="tools"><div class="early"><span class="cap">받는 사람</span><button class="pickname" style="width:100%" id="to" ${d.id ? 'disabled' : ''}></button>${!d.id && fam.length > 1 ? `<div class="seg" style="margin-top:8px">${fam.map(c => `<button data-c="${esc(c.id)}">${esc(c.label)}</button>`).join('')}</div>` : ''}</div>
   <div class="seg early"><button data-m="타이핑">타이핑</button><button data-m="손글씨">손글씨</button></div><div id="T" class="tools early" style="position:static"></div>
   <div class="row"><button class="btn" id="ch">편지지 바꾸기</button></div><div id="W" role="alert"></div>
   <button class="btn red" id="send" style="min-height:58px;font-size:21px">${d.id ? '고친 편지 다시 보내기' : '편지 보내기'}</button></div></div></main>`);
-  const to = () => { $('#to').textContent = d.toLabel || '눌러서 고르기'; $('#to').classList.toggle('none', !d.toLabel); }; to();
+  const to = () => { $('#to').textContent = d.toLabel || '눌러서 고르기'; $('#to').classList.toggle('none', !d.toLabel); $$('[data-c]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === d.to); b.onclick = () => { d.to = b.dataset.c; d.toLabel = b.textContent; to(); }; }); }; to();
   $('#to').onclick = () => pickTo(to);
   $('#ch').onclick = () => vPick(null, true);
   $('#back').onclick = async () => { const has = d.dirty && (d.text.trim() || d.pages.some(p => p.length)); if (!has || await ask('쓰던 편지를 그만둘까요?', '지금까지 쓴 내용은 저장되지 않아요.', '그만 쓰기', '계속 쓰기')) { draft = null; d.id ? vSent() : vHome(); } };
@@ -514,54 +523,96 @@ function vWrite() {
     $('#T').innerHTML = `<div><span class="cap">잉크</span><div class="inks">${INKS.map(([n, c], i) => `<button data-i="${i}" style="--k:rgb(${c})" aria-label="${n}" title="${n}"></button>`).join('')}</div></div>
     <div class="seg">${NIBS.map(([n], i) => `<button data-n="${i}">${n}</button>`).join('')}</div>
     <div class="row"><button class="btn" id="er">지우개</button><button class="btn" id="un">되돌리기</button><button class="btn" id="rd">다시 하기</button></div>`;
-    $('#P').innerHTML = paperHtml(d.paper, '<div class="hand"><canvas class="base"></canvas><canvas class="live"></canvas></div>');
-    const base = $('.base'), live = $('.live'), g = live.getContext('2d'); fit(base); fit(live);
+    $('#P').innerHTML = '<div class="zb"><button class="btn" id="mv">이동</button><button class="btn" id="zo" aria-label="축소">－</button><output id="zv"></output><button class="btn" id="zi" aria-label="확대">＋</button><button class="btn" id="z1">처음 크기</button></div><div class="vp">' + paperHtml(d.paper, '<div class="hand"><canvas class="base"></canvas><canvas class="live"></canvas></div>') + '</div>';
+    const base = $('.base'), live = $('.live'), g = live.getContext('2d'), vp = $('.vp'), sheet = $('.vp .paper');
+    // 화면의 (x, y)에 있던 편지지 위 지점(fx, fy)이 그 자리에 그대로 있도록 크기와 위치를 맞춤
+    const place = (fx, fy, x, y) => {
+      let r = sheet.getBoundingClientRect(); vp.scrollLeft += r.left + fx * r.width - x; vp.scrollTop += r.top + fy * r.height - y;
+      r = sheet.getBoundingClientRect(); const rest = r.top + fy * r.height - y; if (Math.abs(rest) >= 1) scrollBy(0, rest);
+    };
+    const size = z => {
+      const W = $('#P').clientWidth; zoom = Math.max(.5, Math.min(4, z)); if (Math.abs(zoom - 1) < .03) zoom = 1;
+      const big = zoom > 1; vp.classList.toggle('big', big); vp.style.overflow = big ? 'auto' : 'hidden';
+      vp.style.height = big ? Math.min(W * PAGE_H / 1000, matchMedia('(pointer:fine)').matches ? Math.max(360, innerHeight - 90) : 1e5) + 'px' : ''; sheet.style.width = W * zoom + 'px';
+      $('#zv').textContent = Math.round(zoom * 100) + '%'; $('#zo').disabled = zoom <= .5; $('#zi').disabled = zoom >= 4;
+    };
+    const crisp = () => { fit(base); fit(live); redraw(base, page()); };
+    const zoomTo = (z, x, y) => {
+      const v = vp.getBoundingClientRect(); x = x ?? v.left + v.width / 2; y = y ?? (Math.max(v.top, 0) + Math.min(v.bottom, innerHeight)) / 2;
+      const r = sheet.getBoundingClientRect(), fx = (x - r.left) / r.width, fy = (y - r.top) / r.height; size(z); place(fx, fy, x, y); crisp();
+    };
+    $('#zi').onclick = () => zoomTo(zoom * 1.3); $('#zo').onclick = () => zoomTo(zoom / 1.3); $('#z1').onclick = () => zoomTo(1);
+    $('#mv').onclick = () => { moving = !moving; ui(); };
+    let wt = 0; vp.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); const r = sheet.getBoundingClientRect(), a = (e.clientX - r.left) / r.width, b = (e.clientY - r.top) / r.height; size(zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .006)); place(a, b, e.clientX, e.clientY); clearTimeout(wt); wt = setTimeout(() => live.isConnected && crisp(), 160); }, {passive: false});
+    size(zoom); fit(base); fit(live);
     const page = () => d.pages[cur], set = p => { d.pages[cur] = p; redraw(base, p); ui(); };
     const push = () => { hist.push([cur, page().slice()]); if (hist.length > 80) hist.shift(); redo = []; d.dirty = true; };
     const ui = () => {
-      $$('[data-i]').forEach(b => b.setAttribute('aria-pressed', !erase && +b.dataset.i === ink)); $$('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === nib));
+      $$('[data-i]').forEach(b => b.setAttribute('aria-pressed', !erase && +b.dataset.i === ink)); $('#mv').setAttribute('aria-pressed', moving); live.classList.toggle('move', moving); $$('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === nib));
       $('#er').setAttribute('aria-pressed', erase); $('#un').disabled = !hist.length; $('#rd').disabled = !redo.length;
       $('#pg').innerHTML = `<button class="btn" id="pv" ${cur ? '' : 'disabled'}>앞 장</button><span>${cur + 1} / ${d.pages.length}장</span><button class="btn" id="nx" ${cur + 1 >= MAX_PAGES ? 'disabled' : ''}>${cur + 1 < d.pages.length ? '다음 장' : '한 장 더'}</button>`;
       $('#pv').onclick = () => { cur--; set(page()); }; $('#nx').onclick = () => { cur++; if (cur === d.pages.length) d.pages.push([]); set(page()); };
     };
-    $$('[data-i]').forEach(b => b.onclick = () => { ink = +b.dataset.i; erase = false; ui(); }); $$('[data-n]').forEach(b => b.onclick = () => { nib = +b.dataset.n; erase = false; ui(); });
-    $('#er').onclick = () => { erase = !erase; ui(); };
+    $$('[data-i]').forEach(b => b.onclick = () => { ink = +b.dataset.i; erase = moving = false; ui(); }); $$('[data-n]').forEach(b => b.onclick = () => { nib = +b.dataset.n; erase = moving = false; ui(); });
+    $('#er').onclick = () => { erase = !erase; moving = false; ui(); };
     const step = (a, b) => { const h = a.pop(); if (!h) return; cur = h[0]; b.push([cur, page().slice()]); d.dirty = true; set(h[1]); };
     $('#un').onclick = () => step(hist, redo); $('#rd').onclick = () => step(redo, hist);
 
-    let s = null, id = null, box, last, raf = 0, wiped = false, pan = null;
+    let s = null, id = null, box, last, raf = 0, wiped = false, old = null, begun = 0;
+    const fingers = new Map(); let grab = null;      // 손가락·이동 도구로 편지지를 옮기거나 확대하는 중
     const at = e => [(e.clientX - box.left) / box.width * 1000, (e.clientY - box.top) / box.width * 1000];
-    const paint = () => { raf = 0; g.clearRect(0, 0, live.width, live.height); if (s) { stroke(g, s, live.width / 1000); tooth(g); } };
-    const wipe = e => { const [x, y] = at(e), keepS = page().filter(k => !k.p.some((p, i) => { const q = k.p[i + 1] || p, dx = q[0] - p[0], dy = q[1] - p[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / L)) : 0; return Math.hypot(p[0] + t * dx - x, p[1] + t * dy - y) < 13; }));
+    const paint = () => { raf = 0; if (old) { g.clearRect(...old); old = null; } if (s && !(s.touch && s.p.length < 4 && id !== null)) { const z = live.width / 1000; stroke(g, s, z); tooth(g, old = bounds(s, z)); } };
+    const hold = () => {      // 지금 손가락 위치를 기준으로 잡음
+      const p = [...fingers.values()], n = p.length, x = p.reduce((a, q) => a + q.x, 0) / n, y = p.reduce((a, q) => a + q.y, 0) / n, r = sheet.getBoundingClientRect();
+      grab = {n, z: zoom, d: n > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0, fx: (x - r.left) / r.width, fy: (y - r.top) / r.height, from: grab ? grab.from : zoom, dead: false};
+    };
+    const drag = () => {
+      if (!grab || grab.dead) return; const p = [...fingers.values()], n = p.length, x = p.reduce((a, q) => a + q.x, 0) / n, y = p.reduce((a, q) => a + q.y, 0) / n;
+      if (n > 1 && grab.d > 10) size(grab.z * Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / grab.d); place(grab.fx, grab.fy, x, y);
+    };
+    const drop = e => {       // 손가락을 모두 뗄 때까지는 아무것도 쓰지 않음
+      if (!fingers.delete(e.pointerId)) return false; if (!grab) return false;
+      if (fingers.size) grab.dead = true; else { const z = grab.from; grab = null; if (z !== zoom) crisp(); } return true;
+    };
+    const cancel = () => { if (live.wipe && wiped && hist.length) { const h = hist.pop(); set(h[1]); } wiped = false; live.wipe = false; id = null; s = null; cancelAnimationFrame(raf); paint(); };
+    const wipe = e => { const [x, y] = at(e), keepS = page().filter(k => !k.p.some((p, i) => { const q = k.p[i + 1] || p, dx = q[0] - p[0], dy = q[1] - p[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / L)) : 0; return Math.hypot(p[0] + t * dx - x, p[1] + t * dy - y) < 13 / Math.max(1, zoom); }));
       if (keepS.length < page().length) { if (!wiped) { push(); wiped = true; } set(keepS); } };
     const add = e => {
       let [x, y] = at(e); const n = s.p.length, l = s.p[n - 1], dt = Math.max(1, e.timeStamp - last.t), real = e.pointerType === 'pen' && e.pressure > 0;
       if (l) { x = l[0] + (x - l[0]) * .72; y = l[1] + (y - l[1]) * .72; }
-      const dist = l ? Math.hypot(x - l[0], y - l[1]) : 0; if (l && dist < 1.3) return;
-      const raw = real ? Math.pow(e.pressure, .7) : .2 + .62 * Math.exp(-dist / dt * .9);   // 펜은 실제 필압, 손가락·마우스는 빠르기로 흉내
+      const dist = l ? Math.hypot(x - l[0], y - l[1]) : 0; if (l && dist < 1.3 / Math.max(1, zoom)) return; s.len += dist;
+      const raw = real ? Math.pow(e.pressure, .7) : .2 + .62 * Math.exp(-dist * zoom / dt * .9);   // 펜은 실제 필압, 손가락·마우스는 빠르기로 흉내
       last.p += (raw - last.p) * (real ? .45 : .22); last.t = e.timeStamp; s.p.push([x, y, Math.max(0, Math.min(1, last.p))]);
     };
     live.onpointerdown = e => {
-      if (e.pointerType === 'pen') { penSeen = true; if (id !== null && s && s.touch) { s = null; id = null; paint(); } }
-      else if (penSeen && e.pointerType === 'touch') { pan = pan || {id: e.pointerId, y: e.clientY}; return; }   // 펜을 쓰면 손바닥은 무시하고 화면만 움직임
+      const touch = e.pointerType === 'touch';
+      if (e.pointerType === 'pen') { penSeen = true; if (id !== null && s && s.touch) cancel(); fingers.clear(); grab = null; }
+      if (touch) {
+        if (id !== null && !fingers.size) return;                                   // 펜으로 쓰는 중에 닿은 손바닥은 무시
+        if (id !== null && s && s.len > 60 && e.timeStamp - begun > 200) return;     // 손가락으로 한창 쓰는 중에 스친 손가락도 무시
+        fingers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+      } else if (moving) fingers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+      if (grab || fingers.size > 1 || moving || touch && penSeen) {                  // 두 손가락: 확대·축소와 이동. 먼저 닿은 손가락의 점은 버림
+        e.preventDefault(); if (id !== null) cancel(); if (!grab || !grab.dead) hold(); try { live.setPointerCapture(e.pointerId); } catch (x) {} return;
+      }
       if (id !== null || e.button > 0 && e.button !== 5) return;
-      e.preventDefault(); id = e.pointerId; try { live.setPointerCapture(id); } catch (x) {} box = live.getBoundingClientRect(); wiped = false;
+      e.preventDefault(); id = e.pointerId; try { live.setPointerCapture(id); } catch (x) {} box = live.getBoundingClientRect(); wiped = false; begun = e.timeStamp;
       if (erase || e.button === 5) { s = null; live.wipe = true; return wipe(e); }
-      live.wipe = false; last = {t: e.timeStamp, p: e.pointerType === 'pen' ? Math.pow(e.pressure || .3, .7) * .8 : .42}; s = {k: ink, n: nib, p: [], touch: e.pointerType === 'touch'}; add(e); raf = raf || requestAnimationFrame(paint);
+      live.wipe = false; last = {t: e.timeStamp, p: e.pointerType === 'pen' ? Math.pow(e.pressure || .3, .7) * .8 : .42}; s = {k: ink, n: nib, p: [], len: 0, touch}; add(e); raf = raf || requestAnimationFrame(paint);
     };
     live.onpointermove = e => {
-      if (pan && e.pointerId === pan.id) { scrollBy(0, pan.y - e.clientY); pan.y = e.clientY; return; }
+      if (fingers.has(e.pointerId)) { fingers.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (grab) { e.preventDefault(); return drag(); } }
       if (e.pointerId !== id) return; e.preventDefault(); if (live.wipe) return wipe(e);
       const c = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (c.length ? c : [e]).forEach(add); raf = raf || requestAnimationFrame(paint);
     };
     const up = e => {
-      if (pan && e.pointerId === pan.id) pan = null; if (e.pointerId !== id) return; id = null; if (!s) return;
+      if (drop(e)) return; if (e.pointerId !== id) return; id = null; if (!s) return;
       const p = s.p, n = p.length; if (n > 6) [.72, .5, .3].forEach((f, i) => p[n - 3 + i][2] *= f);      // 끝을 살짝 날려 쓰기
-      cancelAnimationFrame(raf); paint(); push(); page().push({k: s.k, n: s.n, p}); base.getContext('2d').drawImage(live, 0, 0); s = null; paint(); ui();
+      cancelAnimationFrame(raf); paint(); push(); page().push({k: s.k, n: s.n, p}); { const z = live.width / 1000, b = bounds(s, z), x = Math.max(0, b[0]), y = Math.max(0, b[1]), w = Math.min(live.width, b[0] + b[2]) - x, h = Math.min(live.height, b[1] + b[3]) - y; if (w > 0 && h > 0) base.getContext('2d').drawImage(live, x, y, w, h, x, y, w, h); } s = null; paint(); ui();
     };
-    live.onpointerup = up; live.onpointercancel = e => { if (pan && e.pointerId === pan.id) pan = null; if (e.pointerId === id) { id = null; s = null; paint(); } };
+    live.onpointerup = up; live.onpointercancel = e => { if (drop(e)) return; if (e.pointerId === id) cancel(); };
     live.oncontextmenu = e => e.preventDefault(); live.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
-    const rs = () => { if (!live.isConnected) return removeEventListener('resize', rs); fit(live); fit(base); redraw(base, page()); }; addEventListener('resize', rs);
+    const rs = () => { if (!live.isConnected) return removeEventListener('resize', rs); size(zoom); crisp(); }; addEventListener('resize', rs);
     set(page());
   }
   async function send() {
@@ -602,26 +653,40 @@ function vAdmin(D) {
   tab === 'users' ? aUsers(D) : aLetters(D);
 }
 function aUsers(D) {
-  const list = r => { const u = D.users.filter(x => x.role === r); return `<div><h3>${r} ${u.length}명</h3><ul class="ul">${u.map(x => `<li><b>${esc(x.name)}</b><button class="link" data-p="${esc(x.id)}">비밀번호 바꾸기</button><button class="link" style="color:var(--red2)" data-d="${esc(x.id)}">삭제</button></li>`).join('') || '<li>아직 없어요</li>'}</ul></div>`; };
-  $('#C').innerHTML = `<div class="adm"><div><form><h3>사용자 등록</h3><div class="seg"><button type="button" data-b="0" aria-pressed="${!bulk}">한 명씩</button><button type="button" data-b="1" aria-pressed="${bulk}">여러 명 한꺼번에</button></div>
-  <div class="role" style="padding:0;margin:0"><label><input type="radio" name="ar" value="학생" ${role !== 'parent' ? 'checked' : ''}><span>학생</span></label><label><input type="radio" name="ar" value="보호자" ${role === 'parent' ? 'checked' : ''}><span>학부모</span></label></div>
-  ${bulk ? `<label class="cap" for="bk">한 줄에 한 명씩 이름과 비밀번호. 시트에서 두 칸을 복사해 붙여넣어도 돼요.</label><textarea class="field" id="bk" rows="9" placeholder="김하늘 0412&#10;이준호 1130"></textarea>` :
-  `<div><label class="cap" for="un" id="nl"></label><input class="field" id="un" maxlength="20" autocomplete="off"></div><div><label class="cap" for="up">비밀번호 숫자 네 자리</label><input class="field" id="up" inputmode="numeric" maxlength="4" autocomplete="off"></div>`}
-  <p class="msg" role="alert" style="min-height:0"></p><button class="btn red">등록하기</button></form></div>
-  <div><div class="cols">${list('학생')}${list('보호자')}</div><h3>편지를 보낼 수 있는 범위</h3><p class="note">학생끼리, 보호자끼리는 어느 쪽을 골라도 보낼 수 없어요.</p><br><div class="seg" style="max-width:560px"><button data-s="class" aria-pressed="${D.scope === 'class'}">우리 반 학생과 모든 보호자</button><button data-s="family" aria-pressed="${D.scope === 'family'}">자기 가족끼리만</button></div></div></div>`;
-  const nl = () => { if ($('#nl')) $('#nl').textContent = $('[name=ar]:checked').value === '학생' ? '학생 이름' : '자녀 이름'; }; nl();
-  $$('[name=ar]').forEach(r => r.onchange = () => { role = r.value === '학생' ? 'student' : 'parent'; nl(); });
+  if (D.version !== 2) { $('#C').innerHTML = '<p class="warn">시트에 붙여넣은 코드가 예전 것이에요. Apps Script에 새 코드를 붙여넣고 새 버전으로 배포하면 학생·보호자 한 번에 등록하기와 쌍둥이 묶기를 쓸 수 있어요. 편지 주고받기는 지금도 돼요.</p>'; return; }
+  const twins = {}; D.kids.forEach(k => { if (k.group) (twins[k.group] = twins[k.group] || []).push(k); });
+  const act = (b, label, fn, args, msg) => busy(b, label, async () => { try { vAdmin(await api(fn, args)); toast(msg); } catch (x) { fail(x); } });
+  $('#C').innerHTML = `<div class="adm"><div><form><h3>학생과 보호자 등록</h3><div class="seg"><button type="button" data-b="0" aria-pressed="${!bulk}">한 명씩</button><button type="button" data-b="1" aria-pressed="${bulk}">여러 명 한꺼번에</button></div>
+  ${bulk ? `<label class="cap" for="bk">한 줄에 한 명씩 이름, 학생 비밀번호, 보호자 비밀번호를 적으세요. 시트에서 세 칸을 복사해 붙여넣어도 돼요.</label><textarea class="field" id="bk" rows="9" placeholder="김하늘 0412 7788&#10;이준호 1130 2525"></textarea>` :
+  `<div><label class="cap" for="un">학생 이름</label><input class="field" id="un" maxlength="20" autocomplete="off"></div><div><label class="cap" for="up">학생 비밀번호 (숫자 네 자리)</label><input class="field" id="up" inputmode="numeric" maxlength="4" autocomplete="off"></div><div><label class="cap" for="ug">보호자 비밀번호 (숫자 네 자리)</label><input class="field" id="ug" inputmode="numeric" maxlength="4" autocomplete="off"></div>`}
+  <p class="msg" role="alert" style="min-height:0"></p><button class="btn red">등록하기</button><p class="note">보호자는 자녀 이름을 고르고 보호자 비밀번호로 들어와요.</p></form></div>
+  <div><h3>학생 ${D.kids.length}명</h3><ul class="ul">${D.kids.map(k => `<li><b>${esc(k.name)}${k.group && twins[k.group].length > 1 ? ` <small class="tw">묶음: ${esc(twins[k.group].filter(x => x !== k).map(x => x.name).join(', '))}</small>` : ''}</b><button class="link" data-p="${esc(k.id)}">학생 비밀번호</button><button class="link" data-g="${esc(k.id)}">${k.guardian ? '보호자 비밀번호' : '보호자 등록하기'}</button><button class="link" style="color:var(--red2)" data-d="${esc(k.id)}">삭제</button></li>`).join('') || '<li>아직 없어요</li>'}</ul>
+  ${D.others.length ? `<h3>따로 등록된 보호자</h3><ul class="ul">${D.others.map(k => `<li><b>${esc(k.name)}</b><button class="link" data-p="${esc(k.id)}">비밀번호</button><button class="link" style="color:var(--red2)" data-d="${esc(k.id)}">삭제</button></li>`).join('')}</ul>` : ''}
+  <h3>쌍둥이·형제자매</h3><p class="note">묶으면 보호자 비밀번호가 하나가 되고, 어느 아이 이름으로 들어와도 두 아이 모두와 편지를 주고받아요.</p><ul class="ul" style="margin:10px 0">${Object.entries(twins).map(([g, l]) => `<li><b>${esc(l.map(x => x.name).join(', '))}</b><button class="link" data-u="${esc(g)}">묶음 풀기</button></li>`).join('') || '<li>아직 묶은 학생이 없어요</li>'}</ul><button class="btn" id="tw" ${D.kids.length < 2 ? 'disabled' : ''}>쌍둥이 묶기</button><br><br><br>
+  <h3>편지를 보낼 수 있는 범위</h3><p class="note">학생끼리, 보호자끼리는 어느 쪽을 골라도 보낼 수 없어요.</p><br><div class="seg" style="max-width:560px"><button data-s="class" aria-pressed="${D.scope === 'class'}">우리 반 학생과 모든 보호자</button><button data-s="family" aria-pressed="${D.scope === 'family'}">자기 가족끼리만</button></div></div></div>`;
   $$('[data-b]').forEach(b => b.onclick = () => { bulk = b.dataset.b === '1'; aUsers(D); });
-  $$('[data-s]').forEach(b => b.onclick = () => busy(b, '바꾸는 중…', async () => { try { D = await api('adminScope', {scope: b.dataset.s}); vAdmin(D); toast('범위를 바꿨어요.'); } catch (x) { fail(x); } }));
+  $$('[data-s]').forEach(b => b.onclick = () => act(b, '바꾸는 중…', 'adminScope', {scope: b.dataset.s}, '범위를 바꿨어요.'));
+  $$('[data-u]').forEach(b => b.onclick = () => act(b, '푸는 중…', 'adminUntwin', {group: b.dataset.u}, '묶음을 풀었어요. 보호자 비밀번호는 그대로예요.'));
   $('#C form').onsubmit = e => {
-    e.preventDefault(); const r = $('[name=ar]:checked').value, m = $('#C .msg'); m.textContent = '';
-    const l = bulk ? $('#bk').value.split('\n').filter(x => x.trim()).map(x => { const k = /^(.*?)[\s,]*(\d+)\s*$/.exec(x.trim()); return {role: r, name: k ? k[1] : x, pin: k ? k[2] : ''}; }) : [{role: r, name: $('#un').value, pin: $('#up').value}];
+    e.preventDefault(); const m = $('#C .msg'); m.textContent = '';
+    const l = bulk ? $('#bk').value.split('\n').filter(x => x.trim()).map(x => { const k = /^(.*?)[\s,]+(\d+)(?:[\s,]+(\d+))?\s*$/.exec(x.trim()); return {name: k ? k[1] : x.trim(), pin: k ? k[2] : '', gpin: k && k[3] || ''}; }) : [{name: $('#un').value, pin: $('#up').value, gpin: $('#ug').value}];
     if (!l.length) return m.textContent = '등록할 이름을 적어 주세요.';
-    busy($('#C form .red'), '등록 중…', async () => { try { const d = await api('adminAdd', {list: l}); vAdmin(d); if (d.added) toast(`${d.added}명을 등록했어요.`); if (d.skipped.length) { if (bulk) $('#bk').value = l.filter(x => d.skipped.some(s => s.startsWith(x.name.trim() + ':'))).map(x => x.name + ' ' + x.pin).join('\n'); else { $('#un').value = l[0].name; } $('#C .msg').innerHTML = d.skipped.map(esc).join('<br>'); } else if (!bulk) $('#un').focus({preventScroll: true}); } catch (x) { fail(x); } });
+    busy($('#C form .red'), '등록 중…', async () => { try {
+      const d = await api('adminAdd', {list: l}); vAdmin(d); if (d.added) toast(`${d.added}명을 등록했어요.`);
+      if (d.skipped.length) { const left = l.filter(x => d.skipped.some(s => s.startsWith((x.name.trim() || '(이름 없음)') + ':'))); if (bulk) $('#bk').value = left.map(x => [x.name, x.pin, x.gpin].join(' ').trim()).join('\n'); else { $('#un').value = l[0].name; $('#up').value = l[0].pin; $('#ug').value = l[0].gpin; } $('#C .msg').innerHTML = d.skipped.map(esc).join('<br>'); }
+      else if (!bulk) $('#un').focus({preventScroll: true});
+    } catch (x) { fail(x); } });
   };
-  $$('[data-d]').forEach(b => b.onclick = async () => { const u = D.users.find(x => x.id === b.dataset.d); if (await ask(`${u.name} (${u.role}) 삭제`, '로그인할 수 없게 되고, 지금까지 주고받은 편지 기록은 시트에 남아요.', '삭제하기')) busy(b, '삭제 중…', async () => { try { vAdmin(await api('adminDelete', {id: u.id})); toast('삭제했어요.'); } catch (x) { fail(x); } }); });
-  $$('[data-p]').forEach(b => b.onclick = () => { const u = D.users.find(x => x.id === b.dataset.p), d = modal(`<h3>${esc(u.name)} (${u.role}) 비밀번호</h3><form><label class="cap" for="np">새 비밀번호 숫자 네 자리</label><input class="field" id="np" inputmode="numeric" maxlength="4" autocomplete="off"><p class="msg" role="alert"></p><div class="acts"><button type="button" class="btn" data-x>닫기</button><button class="btn red">바꾸기</button></div></form>`);
-    $('form', d).onsubmit = e => { e.preventDefault(); busy($('.red', d), '바꾸는 중…', async () => { try { await api('adminPin', {id: u.id, pin: $('#np', d).value}); d.close(); toast('비밀번호를 바꿨어요.'); } catch (x) { $('.msg', d).textContent = x.message; } }); }; });
+  $$('[data-d]').forEach(b => b.onclick = async () => { const k = D.kids.find(x => x.id === b.dataset.d), o = k || D.others.find(x => x.id === b.dataset.d); if (await ask(`${o.name} ${k ? '학생' : '보호자'} 삭제`, `${k && k.guardian ? '이 학생의 보호자도 함께 삭제돼요. ' : ''}지금까지 주고받은 편지 기록은 시트에 남아요.`, '삭제하기')) act(b, '삭제 중…', 'adminDelete', {id: o.id}, '삭제했어요.'); });
+  const pinBox = (title, note, args) => { const d = modal(`<h3>${esc(title)}</h3><form>${note ? `<p class="note">${esc(note)}</p><br>` : ''}<label class="cap" for="np">새 비밀번호 숫자 네 자리</label><input class="field" id="np" inputmode="numeric" maxlength="4" autocomplete="off"><p class="msg" role="alert"></p><div class="acts"><button type="button" class="btn" data-x>닫기</button><button class="btn red">저장하기</button></div></form>`);
+    $('form', d).onsubmit = e => { e.preventDefault(); busy($('.red', d), '저장 중…', async () => { try { const r = await api('adminPin', {...args, pin: $('#np', d).value}); d.close(); vAdmin(r); toast('비밀번호를 저장했어요.'); } catch (x) { $('.msg', d).textContent = x.message; } }); }; };
+  $$('[data-p]').forEach(b => b.onclick = () => { const k = [...D.kids, ...D.others].find(x => x.id === b.dataset.p); pinBox(k.name + ' 비밀번호', '', {id: k.id}); });
+  $$('[data-g]').forEach(b => b.onclick = () => { const k = D.kids.find(x => x.id === b.dataset.g), t = k.group ? twins[k.group] : []; pinBox(k.name + ' 보호자 비밀번호', t.length > 1 ? `${t.map(x => x.name).join(', ')} 보호자 비밀번호가 함께 바뀌어요.` : '', {id: k.id, guardian: true}); });
+  $('#tw').onclick = () => {
+    const on = new Set(), d = modal(`<h3>쌍둥이 묶기</h3><form><p class="note">함께 묶을 학생을 모두 누르세요.</p><br><div class="names" style="max-height:38dvh">${D.kids.map(k => `<button type="button" aria-pressed="false" data-k="${esc(k.id)}">${esc(k.name)}</button>`).join('')}</div><br><label class="cap" for="tp">함께 쓸 보호자 비밀번호 (비워 두면 지금 쓰는 것으로 통일해요)</label><input class="field" id="tp" inputmode="numeric" maxlength="4" autocomplete="off"><p class="msg" role="alert"></p><div class="acts"><button type="button" class="btn" data-x>닫기</button><button class="btn red">묶기</button></div></form>`);
+    $$('[data-k]', d).forEach(b => b.onclick = () => { const i = b.dataset.k; on.has(i) ? on.delete(i) : on.add(i); b.setAttribute('aria-pressed', on.has(i)); });
+    $('form', d).onsubmit = e => { e.preventDefault(); if (on.size < 2) return $('.msg', d).textContent = '두 명 이상 눌러 주세요.'; busy($('.red', d), '묶는 중…', async () => { try { const r = await api('adminTwin', {ids: [...on], pin: $('#tp', d).value}); d.close(); vAdmin(r); toast('쌍둥이로 묶었어요.'); } catch (x) { $('.msg', d).textContent = x.message; } }); };
+  };
 }
 const sorted = D => order === 'new' ? D.letters : [...D.letters].reverse();
 function aLetters(D) {
@@ -641,6 +706,15 @@ async function aOpen(D, id) {
   $('#ls').onclick = () => aLetters(D); $('#a').onclick = e => busy(e.target, '여는 중…', () => aOpen(D, l[i - 1].id)); $('#b').onclick = e => busy(e.target, '여는 중…', () => aOpen(D, l[i + 1].id));
   $('#h').onclick = e => busy(e.target, '바꾸는 중…', async () => { try { D = await api('adminHide', {id, hide: !d.hidden}); toast(d.hidden ? '다시 보이게 했어요.' : '받는 사람에게 보이지 않게 했어요.'); await aOpen(D, id); } catch (x) { fail(x); } });
 }
+
+/* ---------- 전체화면 ---------- */
+const root = document.documentElement, fsOn = () => document.fullscreenElement || document.webkitFullscreenElement, fsGo = root.requestFullscreen || root.webkitRequestFullscreen;
+const alone = matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches && !fsOn() || navigator.standalone;
+function fsPaint() { const on = fsOn(); $('#fs path').setAttribute('d', on ? 'M8 3v5H3M14 3v5h5M8 19v-5H3M14 19v-5h5' : 'M3 8V3h5M19 8V3h-5M3 14v5h5M19 14v5h-5'); $('#fs span').textContent = on ? '원래대로' : '전체화면'; $('#fs').setAttribute('aria-label', on ? '전체화면 끝내기' : '전체화면으로 보기'); }
+$('#fs').hidden = !!alone; fsPaint();
+const fsHelp = () => modal('<h3>전체화면으로 쓰는 방법</h3><p>이 기기에서는 버튼으로 바로 바꿀 수 없어요. 브라우저의 공유(또는 메뉴) 버튼을 누르고 <b>홈 화면에 추가</b>를 고른 뒤, 홈 화면에 생긴 제비 우체국으로 들어오면 전체화면으로 열려요.</p><div class="acts"><button class="btn" data-x>알겠어요</button></div>');
+$('#fs').onclick = async () => { try { if (fsOn()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (fsGo) await fsGo.call(root); else fsHelp(); } catch (e) { fsHelp(); } };
+['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, fsPaint));
 
 /* ---------- 시작 ---------- */
 addEventListener('beforeunload', e => { if (draft && draft.dirty) e.preventDefault(); });
