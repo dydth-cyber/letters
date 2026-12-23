@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -11,8 +12,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzIFc1OfoKfoBd9_ki7vHHX
 </script>
 <!-- 그림: 직접 그린 그림 + Microsoft Fluent Emoji(MIT License, Copyright (c) Microsoft Corporation)를 수채화로 바꾼 그림
      글꼴: 고운바탕, 고운돋움, 나눔손글씨 펜, 개구 (SIL Open Font License, Google Fonts) -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;family=Nanum+Pen+Script&amp;display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap">
 <style>
 :root{--sky:#cbe5ea;--mist:#e6f1f1;--pine:#1f4d45;--red:#c4302b;--red2:#9f2422;--navy:#26355d;--paper:#fffefa;--gold:#f0bd48;--line:#bfd2d1;--soft:#4a625e;
 --title:"Gowun Batang","Batang",serif;--body:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
@@ -648,4 +649,6 @@ else {
   try { S = JSON.parse(sessionStorage.getItem('jebi')) || S; } catch (e) {}
   if (S.box) { words(); vHome(); api('box').then(d => { setBox(d); if ($('#home')) vHome(); }).catch(e => e.code && fail(e)); } else vLogin();
 }
-</script></body></html>
+</script>
+</body>
+</html>
